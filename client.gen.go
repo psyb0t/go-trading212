@@ -1664,8 +1664,9 @@ type ClientInterface interface {
 	// negative `quantity`.
 	//
 	//
-	// - The `stopPrice` is triggered by the instrument's **Last Traded Price
-	// (LTP)**.
+	// - During regular trading hours, the `stopPrice` is triggered when the
+	// **ask** reaches or rises above `stopPrice` (buy stop), or when the
+	// **bid** reaches or falls below `stopPrice` (sell stop).
 	//
 	//
 	//
@@ -1696,8 +1697,9 @@ type ClientInterface interface {
 	// negative `quantity`.
 	//
 	//
-	// - The `stopPrice` is triggered by the instrument's **Last Traded Price
-	// (LTP)**.
+	// - During regular trading hours, the `stopPrice` is triggered when the
+	// **ask** reaches or rises above `stopPrice` (buy stop), or when the
+	// **bid** reaches or falls below `stopPrice` (sell stop).
 	//
 	//
 	//
@@ -1726,8 +1728,9 @@ type ClientInterface interface {
 	//
 	// **Execution Logic:**
 	//
-	// 1.  When the instrument's **Last Traded Price (LTP)** reaches the
-	// specified `stopPrice`, the order is triggered.
+	// 1.  During regular trading hours, when the **ask** reaches or rises
+	// above `stopPrice` (buy), or the **bid** reaches or falls below
+	// `stopPrice` (sell), the order is triggered.
 	//
 	// 2.  A Limit order is then automatically placed at the specified
 	// `limitPrice`.
@@ -1762,8 +1765,9 @@ type ClientInterface interface {
 	//
 	// **Execution Logic:**
 	//
-	// 1.  When the instrument's **Last Traded Price (LTP)** reaches the
-	// specified `stopPrice`, the order is triggered.
+	// 1.  During regular trading hours, when the **ask** reaches or rises
+	// above `stopPrice` (buy), or the **bid** reaches or falls below
+	// `stopPrice` (sell), the order is triggered.
 	//
 	// 2.  A Limit order is then automatically placed at the specified
 	// `limitPrice`.
@@ -2317,8 +2321,9 @@ func (c *Client) PlaceMarketOrder(ctx context.Context, body PlaceMarketOrderJSON
 // - To place a **sell** stop order (commonly a 'stop-loss'), use a
 // negative `quantity`.
 //
-// - The `stopPrice` is triggered by the instrument's **Last Traded Price
-// (LTP)**.
+// - During regular trading hours, the `stopPrice` is triggered when the
+// **ask** reaches or rises above `stopPrice` (buy stop), or when the
+// **bid** reaches or falls below `stopPrice` (sell stop).
 //
 // **Order Limitations**
 //
@@ -2355,8 +2360,9 @@ func (c *Client) PlaceStopOrder1WithBody(ctx context.Context, contentType string
 // - To place a **sell** stop order (commonly a 'stop-loss'), use a
 // negative `quantity`.
 //
-// - The `stopPrice` is triggered by the instrument's **Last Traded Price
-// (LTP)**.
+// - During regular trading hours, the `stopPrice` is triggered when the
+// **ask** reaches or rises above `stopPrice` (buy stop), or when the
+// **bid** reaches or falls below `stopPrice` (sell stop).
 //
 // **Order Limitations**
 //
@@ -2391,8 +2397,9 @@ func (c *Client) PlaceStopOrder1(ctx context.Context, body PlaceStopOrder1JSONRe
 //
 // **Execution Logic:**
 //
-// 1.  When the instrument's **Last Traded Price (LTP)** reaches the
-// specified `stopPrice`, the order is triggered.
+// 1.  During regular trading hours, when the **ask** reaches or rises
+// above `stopPrice` (buy), or the **bid** reaches or falls below
+// `stopPrice` (sell), the order is triggered.
 //
 // 2.  A Limit order is then automatically placed at the specified
 // `limitPrice`.
@@ -2433,8 +2440,9 @@ func (c *Client) PlaceStopOrderWithBody(ctx context.Context, contentType string,
 //
 // **Execution Logic:**
 //
-// 1.  When the instrument's **Last Traded Price (LTP)** reaches the
-// specified `stopPrice`, the order is triggered.
+// 1.  During regular trading hours, when the **ask** reaches or rises
+// above `stopPrice` (buy), or the **bid** reaches or falls below
+// `stopPrice` (sell), the order is triggered.
 //
 // 2.  A Limit order is then automatically placed at the specified
 // `limitPrice`.
@@ -3963,8 +3971,9 @@ type ClientWithResponsesInterface interface {
 	// negative `quantity`.
 	//
 	//
-	// - The `stopPrice` is triggered by the instrument's **Last Traded Price
-	// (LTP)**.
+	// - During regular trading hours, the `stopPrice` is triggered when the
+	// **ask** reaches or rises above `stopPrice` (buy stop), or when the
+	// **bid** reaches or falls below `stopPrice` (sell stop).
 	//
 	//
 	//
@@ -3995,8 +4004,9 @@ type ClientWithResponsesInterface interface {
 	// negative `quantity`.
 	//
 	//
-	// - The `stopPrice` is triggered by the instrument's **Last Traded Price
-	// (LTP)**.
+	// - During regular trading hours, the `stopPrice` is triggered when the
+	// **ask** reaches or rises above `stopPrice` (buy stop), or when the
+	// **bid** reaches or falls below `stopPrice` (sell stop).
 	//
 	//
 	//
@@ -4025,8 +4035,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// **Execution Logic:**
 	//
-	// 1.  When the instrument's **Last Traded Price (LTP)** reaches the
-	// specified `stopPrice`, the order is triggered.
+	// 1.  During regular trading hours, when the **ask** reaches or rises
+	// above `stopPrice` (buy), or the **bid** reaches or falls below
+	// `stopPrice` (sell), the order is triggered.
 	//
 	// 2.  A Limit order is then automatically placed at the specified
 	// `limitPrice`.
@@ -4061,8 +4072,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// **Execution Logic:**
 	//
-	// 1.  When the instrument's **Last Traded Price (LTP)** reaches the
-	// specified `stopPrice`, the order is triggered.
+	// 1.  During regular trading hours, when the **ask** reaches or rises
+	// above `stopPrice` (buy), or the **bid** reaches or falls below
+	// `stopPrice` (sell), the order is triggered.
 	//
 	// 2.  A Limit order is then automatically placed at the specified
 	// `limitPrice`.
@@ -5476,8 +5488,9 @@ func (c *ClientWithResponses) PlaceMarketOrderWithResponse(ctx context.Context, 
 // - To place a **sell** stop order (commonly a 'stop-loss'), use a
 // negative `quantity`.
 //
-// - The `stopPrice` is triggered by the instrument's **Last Traded Price
-// (LTP)**.
+// - During regular trading hours, the `stopPrice` is triggered when the
+// **ask** reaches or rises above `stopPrice` (buy stop), or when the
+// **bid** reaches or falls below `stopPrice` (sell stop).
 //
 // **Order Limitations**
 //
@@ -5510,8 +5523,9 @@ func (c *ClientWithResponses) PlaceStopOrder1WithBodyWithResponse(ctx context.Co
 // - To place a **sell** stop order (commonly a 'stop-loss'), use a
 // negative `quantity`.
 //
-// - The `stopPrice` is triggered by the instrument's **Last Traded Price
-// (LTP)**.
+// - During regular trading hours, the `stopPrice` is triggered when the
+// **ask** reaches or rises above `stopPrice` (buy stop), or when the
+// **bid** reaches or falls below `stopPrice` (sell stop).
 //
 // **Order Limitations**
 //
@@ -5542,8 +5556,9 @@ func (c *ClientWithResponses) PlaceStopOrder1WithResponse(ctx context.Context, b
 //
 // **Execution Logic:**
 //
-// 1.  When the instrument's **Last Traded Price (LTP)** reaches the
-// specified `stopPrice`, the order is triggered.
+// 1.  During regular trading hours, when the **ask** reaches or rises
+// above `stopPrice` (buy), or the **bid** reaches or falls below
+// `stopPrice` (sell), the order is triggered.
 //
 // 2.  A Limit order is then automatically placed at the specified
 // `limitPrice`.
@@ -5580,8 +5595,9 @@ func (c *ClientWithResponses) PlaceStopOrderWithBodyWithResponse(ctx context.Con
 //
 // **Execution Logic:**
 //
-// 1.  When the instrument's **Last Traded Price (LTP)** reaches the
-// specified `stopPrice`, the order is triggered.
+// 1.  During regular trading hours, when the **ask** reaches or rises
+// above `stopPrice` (buy), or the **bid** reaches or falls below
+// `stopPrice` (sell), the order is triggered.
 //
 // 2.  A Limit order is then automatically placed at the specified
 // `limitPrice`.
