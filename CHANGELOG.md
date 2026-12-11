@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.1.8, 2026-12-11
+
+- Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12, which fixes three `net/http` standard library vulnerabilities found by govulncheck, including GO-2026-7049.
+- The development image is based on `golang:1.26.12-trixie`, pinned to its new digest.
+- The agent skill setup reference lists Go 1.26.12 as the minimum version.
+- No exported API changed.
+
 ## v0.1.7, 2026-12-02
 
 - Updated the generated doc comments for `PlaceStopOrder`, `PlaceStopOrder1` and their `WithBody` and `WithResponse` variants on `Client`, `ClientInterface`, `ClientWithResponses` and `ClientWithResponsesInterface`. They now say that during regular trading hours a stop order triggers when the ask reaches or rises above `stopPrice` (buy) or the bid reaches or falls below it (sell), instead of the last traded price.
